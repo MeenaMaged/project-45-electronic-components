@@ -1,0 +1,45 @@
+# courses/deep-learning/projects/project-45-electronic-components/dataset/hyp.pcb.yaml
+# Source: derived from yolov5/data/hyps/hyp.scratch-low.yaml
+# Citation key: D = Ultralytics default, C = course-cited, O = PCB override
+
+# --- Optimiser ---------------------------------------------------------------
+lr0: 0.01                  # D - SGD initial LR
+lrf: 0.01                  # D - final LR factor (final = lr0 * lrf = 0.0001)
+momentum: 0.937            # D - SGD momentum
+weight_decay: 0.0005       # C [session 04 - L2 weight decay slide]
+
+# --- Warmup ------------------------------------------------------------------
+warmup_epochs: 3.0         # O [02-design section 0 - compressed from 5 for the 25-epoch run]
+warmup_momentum: 0.8       # D
+warmup_bias_lr: 0.1        # D
+
+# --- Loss weights (lec-8/page_001 - single-pass = obj + box + cls jointly) ---
+box: 0.05                  # D - CIoU box-regression loss weight
+cls: 0.5                   # D - classification BCE loss weight
+cls_pw: 1.0                # D - class positive-weight (no rebalance; class imbalance addressed via stratified split)
+obj: 1.0                   # D - objectness BCE loss weight
+obj_pw: 1.0                # D
+iou_t: 0.20                # D - IoU threshold for positive anchor match (NOT NMS threshold)
+anchor_t: 4.0              # D - anchor-multiple threshold for autoanchor (we skip autoanchor; harmless if kept)
+
+# --- Per-class focal alpha (OFF - would dampen rare-class signal) ------------
+fl_gamma: 0.0              # D
+
+# --- HSV augmentation (lec-4 - yellow vs green PCB solder masks) -------------
+hsv_h: 0.015               # C [lec-4/page_025 - hue jitter for lighting variation]
+hsv_s: 0.7                 # C [lec-4/page_025 - saturation jitter]
+hsv_v: 0.4                 # C [lec-4/page_025 - value jitter]
+
+# --- Geometric augmentation --------------------------------------------------
+degrees: 15.0              # O [brainstorm section 5.2 - PCB camera-tilt range; default is 0.0]
+translate: 0.1             # D - translation as fraction of image
+scale: 0.5                 # C [lec-4/page_023 - multi-scale "Random scale" entry]
+shear: 0.0                 # D - shear OFF (PCBs are flat; shear would create unrealistic perspectives)
+perspective: 0.0           # D - OFF (same reason)
+flipud: 0.5                # O [brainstorm section 5.2 - PCBs are direction-agnostic top-down]
+fliplr: 0.5                # C [lec-4/page_023 - horizontal flip]
+
+# --- Composition augmentation ------------------------------------------------
+mosaic: 1.0                # C [brainstorm section 5.2 - forces tiny-object context; default for YOLOv5]
+mixup: 0.0                 # D - OFF (brainstorm section 5.2 - hurts detection)
+copy_paste: 0.0            # D - OFF (use in instance segmentation, not detection)
